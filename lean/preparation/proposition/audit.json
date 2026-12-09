@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weight zero contributes zero. Weights 1, 2, 3, 4, and 5 have coefficients 1, 2, −3, −4, and 5.",
+      "clause": "bell-coefficients",
+      "conclusion": "The weighted correlator sum is the trace pairing with the stated Bell operator. The sum uses each distinct setting string once.",
+      "definitions": "False and true denote settings 1 and 2. Hamming distance to the all-false string counts setting 2, and natural division (ℓ+1)/2 gives ⌈ℓ/2⌉. Matrix entries multiply over the local factors.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "Each party contributes one local observable to each correlator.",
+      "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+      "quantifiers": "There is one term for every function Fin n → Bool. Grouping by its Hamming weight recovers Eq. (28).",
+      "scope_and_credit": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions. Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one state requirement excludes a zero local dimension. Eigenvalues +1 and −1 are allowed.",
+      "clause": "binary-strategy",
+      "conclusion": "The target ranges over binary measurements on any finite tensor-product Hilbert space.",
+      "definitions": "A binary POVM with outcomes ±1 has observable A=E₊−E₋. Conversely E±=(I±A)/2 are positive and sum to I.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "Hermitian A, with 1−A and 1+A positive semidefinite, encodes exactly the two POVM conditions.",
+      "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+      "quantifiers": "Each party has an arbitrary finite local dimension and both independently chosen settings satisfy the predicate.",
+      "scope_and_credit": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions. Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the basis is empty, its trace is zero. On a nonempty basis the conditions admit pure and mixed states.",
+      "clause": "state-and-expectation",
+      "conclusion": "The correlation is the real part of the trace pairing, as in the frozen assumptions. Linearity gives the expectation of Fₙ.",
+      "definitions": "The dependent function product of local Fin dⱼ types indexes the tensor-product basis. The tensor entries are products of local entries.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "The state is positive semidefinite with complex trace equal to one. No purity or permutation symmetry of the state is assumed.",
+      "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+      "quantifiers": "The state ranges over all complex matrices on the tensor-product product basis and the strategy supplies a real value.",
+      "scope_and_credit": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions. Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem starts at n = 3. For n = 2 constant +1 outcomes already give 4, above 2√2.",
+      "clause": "attained-quantum-maximum",
+      "conclusion": "The exact value is sqrt(2) times n times 2^(n−2), including equality for every n in range.",
+      "definitions": "IsGreatest of the set at q combines membership of q and v ≤ q for each member v.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "All measurements and states satisfy the preceding binary-observable and density predicates.",
+      "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+      "quantifiers": "The theorem quantifies every n ≥ 3. Within each dimension-unrestricted finite strategy set, all values are bounded and one attains the bound.",
+      "scope_and_credit": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions. Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d03d1972c083cd61a884fd2e7ad0b834992def24b6f79e5a17fd82ce502f50e",
+  "repository": "lean4human/L4H-20261209-030053-1455-BernardsGuhneNonlocalityDepthQuantumMaximum",
+  "reviewer_operation": "site-review-ae6zlfEL1UZ693xgk2hOFwYelhjwNeIExQM1D3NnqZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four frozen-manuscript anchors cover the distinct-string sum and coefficients, both local measurement settings and their permissible observables, the joint state and tensor trace rule, and both parts of the claimed maximum. The English and Chinese publication statements agree in coefficients, assumptions, n ≥ 3, and value. Comparison with the frozen Target.lean preserves each condition. The first party count is n = 3, with the example (D3) in the paper and the Lean qubit witness. At n = 2, constant +1 outputs yield F₂ = 4, above the proposed value 2√2. The all-setting-1 term carries coefficient zero. If any local dimension is zero, the product index is empty and the trace-one constraint is impossible. The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions. Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+  "source_digest": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297",
+  "target_id": "proposition"
+}

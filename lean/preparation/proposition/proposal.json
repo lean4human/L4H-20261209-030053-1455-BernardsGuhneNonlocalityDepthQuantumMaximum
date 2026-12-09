@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 3$, let $(1^{n-\\ell}2^\\ell)$ denote the sum of the full $n$-party correlators over the distinct setting strings with exactly $\\ell$ occurrences of setting 2. Set\n$$\nF_n=\\sum_{\\ell=1}^{n}(-1)^{1+\\lceil \\ell/2\\rceil}\\ell\\,(\\underbrace{1\\cdots1}_{n-\\ell}\\underbrace{2\\cdots2}_{\\ell}).\n$$",
+      "id": "bell-coefficients",
+      "lean_fragment": "def BernardsGuhne.coefficient (weight : ℕ) : ℤ :=\n  (weight : ℤ) * (-1 : ℤ) ^ (1 + (weight + 1) / 2)\n\n/-- The Bell operator of Eq. (28), with `false` for setting 1 and `true` for setting 2. -/\nnoncomputable def BernardsGuhne.bellOperator (n : ℕ) {d : Fin n → ℕ}\n    (A : ∀ j : Fin n, Bool → Matrix (Fin (d j)) (Fin (d j)) ℂ) :\n    Matrix (∀ j, Fin (d j)) (∀ j, Fin (d j)) ℂ :=\n  ∑ x : Fin n → Bool,\n    (BernardsGuhne.coefficient (hammingDist x (fun _ => false)) : ℂ) •\n      (fun (a b : ∀ j, Fin (d j)) => ∏ j, A j (x j) (a j) (b j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local spaces are $\\mathbb C^{d_j}$, with $d_j$ any finite positive dimension. Party $j$ has two settings $s=1,2$ with outcomes $\\pm1$. Its measurement observable $A_{j,s}$ is Hermitian and satisfies $-I\\preceq A_{j,s}\\preceq I$ in the positive semidefinite order. This describes arbitrary binary POVMs via the effects $(I\\pm A_{j,s})/2$.",
+      "id": "binary-strategy",
+      "lean_fragment": "def BernardsGuhne.IsBinaryObservable {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  M.IsHermitian ∧ (1 - M).PosSemidef ∧ (1 + M).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ on the tensor product is positive semidefinite with trace one, and the correlator of settings $(s_1,\\ldots,s_n)$ is $\\operatorname{Re}\\operatorname{Tr}[\\rho(A_{1,s_1}\\otimes\\cdots\\otimes A_{n,s_n})]$.",
+      "id": "state-and-expectation",
+      "lean_fragment": "      (ρ : Matrix (∀ j, Fin (d j)) (∀ j, Fin (d j)) ℂ),\n      (∀ j s, BernardsGuhne.IsBinaryObservable (A j s)) ∧\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) ∧\n      v = (Matrix.trace (ρ * BernardsGuhne.bellOperator n A)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the greatest value of $F_n$ over finite-dimensional tensor-product quantum strategies is $\\sqrt{2}\\,n\\,2^{n-2}$ for every $n\\ge3$. This requires both an upper bound for every strategy and a strategy attaining equality for each $n$.",
+      "id": "attained-quantum-maximum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → IsGreatest\n    {v : ℝ | ∃ (d : Fin n → ℕ)\n      (A : ∀ j : Fin n, Bool → Matrix (Fin (d j)) (Fin (d j)) ℂ)\n      (ρ : Matrix (∀ j, Fin (d j)) (∀ j, Fin (d j)) ℂ),\n      (∀ j s, BernardsGuhne.IsBinaryObservable (A j s)) ∧\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) ∧\n      v = (Matrix.trace (ρ * BernardsGuhne.bellOperator n A)).re}\n    (Real.sqrt 2 * n * 2 ^ (n - 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-42a6f6d78d9d13fb256c75111335e8c76ee815d5",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both the bound for every finite tensor-product strategy and its attainment for each party count. The pinned theorem supplies a qubit strategy with a phase-adjusted GHZ state.",
+      "credit": "Fabian Bernards and Otfried Gühne introduced the family and reported its numerical quantum bound through eight parties. The arXiv first version appeared in 2022 and the cited v2 and journal article appeared in 2023. The exact all-party result is documented by the pinned TrureTuring theorem.",
+      "motivation": "The quantum maximum gives an exact benchmark for the weighted full-correlation Bell family for any party count from three onward.",
+      "statement": "For an integer $n\\ge 3$, let $(1^{n-\\ell}2^\\ell)$ denote the sum of the full $n$-party correlators over the distinct setting strings with exactly $\\ell$ occurrences of setting 2. Set\n$$\nF_n=\\sum_{\\ell=1}^{n}(-1)^{1+\\lceil \\ell/2\\rceil}\\ell\\,(\\underbrace{1\\cdots1}_{n-\\ell}\\underbrace{2\\cdots2}_{\\ell}).\n$$\nShow that the greatest value of $F_n$ over finite-dimensional tensor-product quantum strategies is $\\sqrt{2}\\,n\\,2^{n-2}$ for every $n\\ge3$. This requires both an upper bound for every strategy and a strategy attaining equality for each $n$.",
+      "title": "Exact quantum maximum of the Bernards–Gühne nonlocality-depth Bell family"
+    },
+    "zh": {
+      "contribution": "冻结命题同时要求对全部有限维张量积策略成立的上界及各方数的可达性。固定定理用带相位的 GHZ 态和局部量子比特达到等号。",
+      "credit": "Fabian Bernards 与 Otfried Gühne 定义这族多项式，并报告至八方的量子数值最优结果。首版预印本发表于 2022 年，本条引用的 v2 和期刊版均发表于 2023 年。全方数的精确定理由所引用的固定 TrureTuring 声明证明。",
+      "motivation": "精确量子最大值给出这族加权全关联贝尔不等式自三方起的量子基准。",
+      "statement": "对整数 $n\\ge 3$，记 $(1^{n-\\ell}2^\\ell)$ 为恰有 $\\ell$ 方采用设置 2 的所有不同设置串对应的 $n$ 方全关联之和。定义\n$$\nF_n=\\sum_{\\ell=1}^{n}(-1)^{1+\\lceil \\ell/2\\rceil}\\ell\\,(\\underbrace{1\\cdots1}_{n-\\ell}\\underbrace{2\\cdots2}_{\\ell}).\n$$\n证明对每个 $n\\ge3$，$F_n$ 在有限维张量积量子策略中的最大值恰为 $\\sqrt{2}\\,n\\,2^{n-2}$。须证明每个策略均满足此上界，并且每个 $n$ 都有策略达到等号。",
+      "title": "Bernards–Gühne 非定域性深度贝尔族的精确量子最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030053-1455-BernardsGuhneNonlocalityDepthQuantumMaximum",
+  "review_scope": {
+    "boundary_cases": "The first party count is n = 3, with the example (D3) in the paper and the Lean qubit witness. At n = 2, constant +1 outputs yield F₂ = 4, above the proposed value 2√2. The all-setting-1 term carries coefficient zero. If any local dimension is zero, the product index is empty and the trace-one constraint is impossible.",
+    "correspondence": {
+      "conclusion": "The greatest expectation of Fₙ equals sqrt(2) n 2^(n−2) for every n ≥ 3.",
+      "correspondence": "The Hamming weight is the setting-2 multiplicity. The PSD shifts encode binary POVMs. The real trace pairing gives the stated correlators. IsGreatest supplies the upper bound over every strategy and exact attainment.",
+      "definitions": "Eqs. (15)–(16) sum distinct setting strings. Fin n and Bool encode parties and settings. The Bell operator is the weight-signed sum of product-basis tensor matrices.",
+      "hypotheses": "n ≥ 3. Arbitrary finite complex local spaces, two measurements with outputs ±1 per party, and arbitrary positive semidefinite joint states of trace one.",
+      "reviewer": "site-review-ae6zlfEL1UZ693xgk2hOFwYelhjwNeIExQM1D3NnqZk",
+      "scope": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions.",
+      "source_statement": "Bernards and Gühne, arXiv:2205.04250v2, p. 5, §III.F, define Fₙ in Eq. (28) and state the Eq. (29) value to numerical precision for n ≤ 8. Appendix D lists the states for n = 3 through 8. The frozen manuscript gives the exact finite-dimensional extension to every n ≥ 3 and cites the later Lean result."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+    "domains": "Natural party counts, arbitrary finite local complex dimension, Boolean settings, ±1 outputs, positive semidefinite density matrices, and real expectation values.",
+    "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+    "preparer": "site-publication-42a6f6d78d9d13fb256c75111335e8c76ee815d5",
+    "reviewer": "site-review-ae6zlfEL1UZ693xgk2hOFwYelhjwNeIExQM1D3NnqZk",
+    "source_sha256": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297",
+    "target_digest": "0985098e15195894e5309077a914149a2f5ba11d746b86cdf629b20baae76db1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fabian Bernards",
+      "Otfried Gühne"
+    ],
+    "locator": "arXiv:2205.04250v2, §III.F, p. 5, Eqs. (28)–(29). Symmetrization convention in §III.A, Eqs. (15)–(16).",
+    "path": "README.md",
+    "prior_credit": "Fabian Bernards and Otfried Gühne introduced Eq. (28) and reported the benchmark numerically for 3 through 8 parties. The exact upper bound and attainment for all n ≥ 3 are due to the TrureTuring result at the cited fixed revision.",
+    "revision": "42a6f6d78d9d13fb256c75111335e8c76ee815d5",
+    "sha256": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297"
+  },
+  "source_digest": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297",
+  "sources": {
+    "README.md": {
+      "sha256": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.InformationTheory.Hamming\n\nopen scoped BigOperators ComplexOrder\n\n/-- The observable associated with a two-outcome measurement with outputs ±1. -/\ndef BernardsGuhne.IsBinaryObservable {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  M.IsHermitian ∧ (1 - M).PosSemidef ∧ (1 + M).PosSemidef\n\n/-- The coefficient of a setting string with `weight` occurrences of setting 2. -/\ndef BernardsGuhne.coefficient (weight : ℕ) : ℤ :=\n  (weight : ℤ) * (-1 : ℤ) ^ (1 + (weight + 1) / 2)\n\n/-- The Bell operator of Eq. (28), with `false` for setting 1 and `true` for setting 2. -/\nnoncomputable def BernardsGuhne.bellOperator (n : ℕ) {d : Fin n → ℕ}\n    (A : ∀ j : Fin n, Bool → Matrix (Fin (d j)) (Fin (d j)) ℂ) :\n    Matrix (∀ j, Fin (d j)) (∀ j, Fin (d j)) ℂ :=\n  ∑ x : Fin n → Bool,\n    (BernardsGuhne.coefficient (hammingDist x (fun _ => false)) : ℂ) •\n      (fun (a b : ∀ j, Fin (d j)) => ∏ j, A j (x j) (a j) (b j))\n\n/-- The greatest quantum value of Eq. (28), including attainment, for every `n ≥ 3`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → IsGreatest\n    {v : ℝ | ∃ (d : Fin n → ℕ)\n      (A : ∀ j : Fin n, Bool → Matrix (Fin (d j)) (Fin (d j)) ℂ)\n      (ρ : Matrix (∀ j, Fin (d j)) (∀ j, Fin (d j)) ℂ),\n      (∀ j s, BernardsGuhne.IsBinaryObservable (A j s)) ∧\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) ∧\n      v = (Matrix.trace (ρ * BernardsGuhne.bellOperator n A)).re}\n    (Real.sqrt 2 * n * 2 ^ (n - 2))\n",
+    "state": "preparing",
+    "target_digest": "0985098e15195894e5309077a914149a2f5ba11d746b86cdf629b20baae76db1"
+  },
+  "target_id": "proposition"
+}

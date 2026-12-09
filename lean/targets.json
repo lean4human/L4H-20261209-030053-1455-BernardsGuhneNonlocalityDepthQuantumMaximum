@@ -24,6 +24,30 @@
           "value": "定理确定了该贝尔族对每个方数及任意有限局部维数的量子基准。带相位的 GHZ 态可在量子比特上达到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first party count is n = 3, with the example (D3) in the paper and the Lean qubit witness. At n = 2, constant +1 outputs yield F₂ = 4, above the proposed value 2√2. The all-setting-1 term carries coefficient zero. If any local dimension is zero, the product index is empty and the trace-one constraint is impossible.",
+        "correspondence": {
+          "conclusion": "The greatest expectation of Fₙ equals sqrt(2) n 2^(n−2) for every n ≥ 3.",
+          "correspondence": "The Hamming weight is the setting-2 multiplicity. The PSD shifts encode binary POVMs. The real trace pairing gives the stated correlators. IsGreatest supplies the upper bound over every strategy and exact attainment.",
+          "definitions": "Eqs. (15)–(16) sum distinct setting strings. Fin n and Bool encode parties and settings. The Bell operator is the weight-signed sum of product-basis tensor matrices.",
+          "hypotheses": "n ≥ 3. Arbitrary finite complex local spaces, two measurements with outputs ±1 per party, and arbitrary positive semidefinite joint states of trace one.",
+          "reviewer": "site-review-ae6zlfEL1UZ693xgk2hOFwYelhjwNeIExQM1D3NnqZk",
+          "scope": "The registered written result concerns the exact maximum of Eq. (28) over finite-dimensional tensor-product quantum strategies for each n ≥ 3. Its literature basis is the numerical finding in Eq. (29) for 3 ≤ n ≤ 8 and Appendix D. The separate two-block classical maximum and comparisons of noisy states or additional settings are separate questions.",
+          "source_statement": "Bernards and Gühne, arXiv:2205.04250v2, p. 5, §III.F, define Fₙ in Eq. (28) and state the Eq. (29) value to numerical precision for n ≤ 8. Appendix D lists the states for n = 3 through 8. The frozen manuscript gives the exact finite-dimensional extension to every n ≥ 3 and cites the later Lean result."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.PosDef and Mathlib.InformationTheory.Hamming. The topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof cites D5.S3.QuantumBounds.NonlocalityDepthQuantumBound.result at TrureTuring 150fa8326d7ceb83d193426db10090878718f520.",
+        "domains": "Natural party counts, arbitrary finite local complex dimension, Boolean settings, ±1 outputs, positive semidefinite density matrices, and real expectation values.",
+        "evidence": {
+          "audit_sha256": "db8506c8ce4e431c6f53a6eea9517ed985bb2cb9d22ffb06a8c9b47872c274ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d03d1972c083cd61a884fd2e7ad0b834992def24b6f79e5a17fd82ce502f50e"
+        },
+        "nonvacuity": "For every n ≥ 3 the cited Lean result gives dⱼ = 2, Pauli X and Y, and a rank-one phase-adjusted GHZ state whose expectation equals the displayed maximum. In particular, the attainable-value set contains that value.",
+        "preparer": "site-publication-42a6f6d78d9d13fb256c75111335e8c76ee815d5",
+        "reviewer": "site-review-ae6zlfEL1UZ693xgk2hOFwYelhjwNeIExQM1D3NnqZk",
+        "source_sha256": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297",
+        "target_digest": "0985098e15195894e5309077a914149a2f5ba11d746b86cdf629b20baae76db1"
+      },
       "source": {
         "authors": [
           "Fabian Bernards",
@@ -35,7 +59,7 @@
         "revision": "42a6f6d78d9d13fb256c75111335e8c76ee815d5",
         "sha256": "7ac1e38fac02c9c27bb8e8d19cb15e70fa4a7aa4f5097c4468435ad816bfa297"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0985098e15195894e5309077a914149a2f5ba11d746b86cdf629b20baae76db1"
     }
   }
